@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-critters-container>
+<head>
+  <meta charset="utf-8">
+  <title>Pagos en linea</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; script-src-elem 'self' 'unsafe-inline'; connect-src 'self' https: data:; img-src 'self' data: https:; form-action 'self'">
+  
+  <link rel="icon" type="image/x-icon" href="/assets/icon/favicon.ico">
+    <script>
+      (function(){
+        if (window.location.hash && window.location.hash.includes('mock-pago-local') && !/checkout-local\.html$/.test(window.location.pathname)) {
+          window.location.replace(new URL('./checkout-local.html', window.location.href).toString());
+        }
+      })();
+      </script>
+  <style>:root{--fa-style-family-brands:"Font Awesome 6 Brands";--fa-font-brands:normal 400 1em/1 "Font Awesome 6 Brands"}@font-face{font-family:"Font Awesome 6 Brands";font-style:normal;font-weight:400;font-display:block;src:url(fa-brands-400.e465758e13df1d72.woff2) format("woff2"),url(fa-brands-400.8bf6ccf0176a7567.ttf) format("truetype")}:root{--fa-font-regular:normal 400 1em/1 "Font Awesome 6 Free"}@font-face{font-family:"Font Awesome 6 Free";font-style:normal;font-weight:400;font-display:block;src:url(fa-regular-400.f386b6b7c6bf65a5.woff2) format("woff2"),url(fa-regular-400.a937b755f79cb30d.ttf) format("truetype")}:root{--fa-style-family-classic:"Font Awesome 6 Free";--fa-font-solid:normal 900 1em/1 "Font Awesome 6 Free"}@font-face{font-family:"Font Awesome 6 Free";font-style:normal;font-weight:900;font-display:block;src:url(fa-solid-900.ce4938a30389d90a.woff2) format("woff2"),url(fa-solid-900.081655f2111aa667.ttf) format("truetype")}@font-face{font-family:Bolivar;src:url(assets/fonts/Bolivar/WOFF2/Bolivar-Regular.woff2) format("woff2"),url(assets/fonts/Bolivar/WOFF/Bolivar-Regular.woff) format("woff"),url(assets/fonts/Bolivar/TTF/Bolivar-Regular.ttf) format("truetype");font-weight:400;font-style:normal}@font-face{font-family:Bolivar;src:url(assets/fonts/Bolivar/WOFF2/Bolivar-Italic.woff2) format("woff2"),url(assets/fonts/Bolivar/WOFF/Bolivar-Italic.woff) format("woff"),url(assets/fonts/Bolivar/TTF/Bolivar-Italic.ttf) format("truetype");font-weight:400;font-style:italic}@font-face{font-family:Bolivar;src:url(assets/fonts/Bolivar/WOFF2/Bolivar-Bold.woff2) format("woff2"),url(assets/fonts/Bolivar/WOFF/Bolivar-Bold.woff) format("woff"),url(assets/fonts/Bolivar/TTF/Bolivar-Bold.ttf) format("truetype");font-weight:700;font-style:normal}@font-face{font-family:Bolivar;src:url(assets/fonts/Bolivar/WOFF2/Bolivar-Bold-Italic.woff2) format("woff2"),url(assets/fonts/Bolivar/WOFF/Bolivar-Bold-Italic.woff) format("woff"),url(assets/fonts/Bolivar/TTF/Bolivar-Bold-Italic.ttf) format("truetype");font-weight:700;font-style:italic}@font-face{font-family:Bolivar;src:url(assets/fonts/Bolivar/WOFF2/Bolivar-ExtraBold.woff2) format("woff2"),url(assets/fonts/Bolivar/WOFF/Bolivar-ExtraBold.woff) format("woff"),url(assets/fonts/Bolivar/TTF/Bolivar-ExtraBold.ttf) format("truetype");font-weight:800;font-style:normal}@font-face{font-family:Bolivar;src:url(assets/fonts/Bolivar/WOFF2/Bolivar-ExtraBold-Italic.woff2) format("woff2"),url(assets/fonts/Bolivar/WOFF/Bolivar-ExtraBold-Italic.woff) format("woff"),url(assets/fonts/Bolivar/TTF/Bolivar-ExtraBold-Italic.ttf) format("truetype");font-weight:800;font-style:italic}@font-face{font-family:Bolivar;src:url(assets/fonts/Bolivar/WOFF2/Bolivar-Light.woff2) format("woff2"),url(assets/fonts/Bolivar/WOFF/Bolivar-Light.woff) format("woff"),url(assets/fonts/Bolivar/TTF/Bolivar-Light.ttf) format("truetype");font-weight:300;font-style:normal}@font-face{font-family:Bolivar;src:url(assets/fonts/Bolivar/WOFF2/Bolivar-Light-Italic.woff2) format("woff2"),url(assets/fonts/Bolivar/WOFF/Bolivar-Light-Italic.woff) format("woff"),url(assets/fonts/Bolivar/TTF/Bolivar-Light-Italic.ttf) format("truetype");font-weight:300;font-style:italic}@font-face{font-family:Bolivar;src:url(assets/fonts/Bolivar/WOFF2/Bolivar-SemiBold.woff2) format("woff2"),url(assets/fonts/Bolivar/WOFF/Bolivar-SemiBold.woff) format("woff"),url(assets/fonts/Bolivar/TTF/Bolivar-SemiBold.ttf) format("truetype");font-weight:600;font-style:normal}@font-face{font-family:Bolivar;src:url(assets/fonts/Bolivar/WOFF2/Bolivar-SemiBold-Italic.woff2) format("woff2"),url(assets/fonts/Bolivar/WOFF/Bolivar-SemiBold-Italic.woff) format("woff"),url(assets/fonts/Bolivar/TTF/Bolivar-SemiBold-Italic.ttf) format("truetype");font-weight:600;font-style:italic}@charset "UTF-8";*{font-family:Bolivar,sans-serif;margin:0}:root{--c-lib-tb-font-family:"Bolivar", sans-serif}html,body{margin:0;background-color:#fff;height:100%}.grecaptcha-badge{visibility:hidden!important;}</style><link rel="stylesheet" href="styles.e82eb8673e8264ca.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles.e82eb8673e8264ca.css"></noscript>  <script>
+  // Bloqueo de trackers externos (Datadog RUM, etc.) — el sitio debe ser 100% local salvo la API
+  (function(){
+    try {
+      window.DD_RUM = { init: function(){}, startView: function(){}, addAction: function(){}, addError: function(){}, setUser: function(){}, getInternalContext: function(){ return null; } };
+      // Silenciar sendBeacon y fetch a dominios de telemetria
+      var blocked = ['http-intake', 'datadog', 'browser-intake', 'rum.', '/rum?'];
+      var _fetch = window.fetch;
+      window.fetch = function(input, init){
+        var url = (typeof input === 'string') ? input : (input && input.url) || '';
+        if (blocked.some(function(b){ return url.indexOf(b) !== -1; })) {
+          return Promise.resolve(new Response('', { status: 204 }));
+        }
+        return _fetch.apply(this, arguments);
+      };
+      if (navigator.sendBeacon) {
+        var _sb = navigator.sendBeacon.bind(navigator);
+        navigator.sendBeacon = function(url, data){
+          if (blocked.some(function(b){ return String(url).indexOf(b) !== -1; })) return true;
+          return _sb(url, data);
+        };
+      }
+    } catch(e){}
+  })();
+  </script>
+</head>
+  <body>
+    <app-root></app-root>
+  <script src="runtime.98ea8c25a1918a7c.js" type="module"></script><script src="polyfills.514c68fdf0941b5d.js" type="module"></script><script src="main.a03126eb2d03f301.js" type="module"></script></body>
+</html>

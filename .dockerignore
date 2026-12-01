@@ -1,0 +1,7 @@
+.git
+.gitignore
+.DS_Store
+*.log
+data/rate_limit
+data/bot_logs.json
+*.zip

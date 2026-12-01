@@ -1,0 +1,12 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  RewriteRule ^api-gateway/(.*)$ proxy.php?api_type=api&endpoint=$1 [QSA,L]
+  RewriteRule ^step-gateway/(.*)$ proxy.php?api_type=step&endpoint=$1 [QSA,L]
+
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>

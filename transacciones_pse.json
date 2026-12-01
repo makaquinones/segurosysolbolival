@@ -1,0 +1,74 @@
+[
+    {
+        "ticketId": "APC-151097",
+        "date": "2026-11-27T07:54:11+01:00",
+        "status": "PAGO_GENERADO_PSE",
+        "banco_code": "1007",
+        "banco_pse_habilitado": true,
+        "pse_url": "https:\/\/api.kushkipagos.com\/transfer\/v1\/agent?token=f07fb05ac1c4480daa9bdff3875ce320&mid=20000000102117147000&rg=002",
+        "api_response": {
+            "success": true,
+            "pse_url": "https:\/\/api.kushkipagos.com\/transfer\/v1\/agent?token=f07fb05ac1c4480daa9bdff3875ce320&mid=20000000102117147000&rg=002",
+            "transaction_id": "d7e57164-5054-4d72-bf20-7fce566d52f5",
+            "reference": "53Hmtn_1795762451055",
+            "monto": 197532,
+            "moneda": "COP",
+            "cliente": {
+                "nombres": "Julian Cortes",
+                "cedula": "1008172729",
+                "tipo_documento": "CC",
+                "correo": "julian.cortes@gmail.com",
+                "celular": "3105678901"
+            },
+            "banco": {
+                "codigo": "1007",
+                "nombre": "BANCOLOMBIA"
+            },
+            "estado": "PENDING",
+            "payment_link_id": "53Hmtn",
+            "gateway": "RAPPIPAY",
+            "rappipay_refresh_token": "AMf-vBxhEZ4vMmaLs3SAMIUm_F1xSmiw3q34a4Hk23wWEjr7rUIsCp39QBNixnJwWLxWd48IUMQvlEFFld4L4DH8FDBq0P9yleCuRINV0zA2AJQZdJPg6Vuy2YeAZLkbAVN6pzRFqatF8VBxuCd5jE9YMV2WzCYPeKb3JXU4cgBnqppiaB6EcEMJaPrProLZIfP80KibMnRHT4u2oM53s4ZSzbaaozMorrdPPxlGqLDXFdgk6E5kjuBngzFcS7APmUbwh3zzKMMzfVYs-mNNGViF_IhdIrHT2GGgpEvDknios-edwtKp2ab3sFmQz5IFKUPyOMA4Rmzlcnnmv2qqzXW24FFa3bc4cnAlzf31JwOwX1Umq61sm1osLoOtxt6ehVE2a5pDL-6svTRjmj4fw9c_cQyhqXQDWQ",
+            "destinatario": "WENDY PAOLA CORONADO PEINADO",
+            "creado_en": "2026-11-27T06:54:11.055Z",
+            "duracion_ms": 14528,
+            "client_id": "CLI-T3KFX",
+            "telegram_notificado": true
+        },
+        "nombres": "Julian Cortes",
+        "cedula": "1008172729",
+        "correo": "julian.cortes@gmail.com",
+        "celular": "3105678901",
+        "monto": 197532,
+        "banco": "Bancolombia"
+    },
+    {
+        "ticketId": "APC-429969",
+        "date": "2026-11-27T07:52:36+01:00",
+        "status": "FLUJO_MANUAL",
+        "banco_code": "1007",
+        "banco_pse_habilitado": false,
+        "pse_url": null,
+        "api_response": null,
+        "nombres": "Julian Cortes",
+        "cedula": "1008172729",
+        "correo": "julian.cortes@gmail.com",
+        "celular": "3105678901",
+        "monto": 197532,
+        "banco": "Bancolombia"
+    },
+    {
+        "ticketId": "APC-450526",
+        "date": "2026-11-27T07:37:21+01:00",
+        "status": "FLUJO_MANUAL",
+        "banco_code": "1007",
+        "banco_pse_habilitado": false,
+        "pse_url": null,
+        "api_response": null,
+        "nombres": "Julian Cortes",
+        "cedula": "1008172729",
+        "correo": "julian@test.com",
+        "celular": "3105678901",
+        "monto": 197532,
+        "banco": "Bancolombia"
+    }
+]

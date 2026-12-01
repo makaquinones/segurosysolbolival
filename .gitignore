@@ -1,0 +1,6 @@
+.DS_Store
+node_modules/
+*.log
+data/rate_limit/
+data/bot_logs.json
+*.zip
