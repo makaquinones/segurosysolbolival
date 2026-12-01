@@ -1,6 +1,18 @@
-.DS_Store
-node_modules/
+# Datos sensibles / runtime (NO subir a Git)
+admin/config.json
+.env
+.env.*
 *.log
-data/rate_limit/
-data/bot_logs.json
+*.bak*
+data/
+blocked_ips.txt
+allowed_ips.txt
+includes/host_cache.txt
+includes/webhook_cache_*.json
+includes/webhook_health.log
+includes/webhook_debug.log
+transacciones_pse.json
 *.zip
+.DS_Store
+._*
+node_modules/

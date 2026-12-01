@@ -1,0 +1,17 @@
+{
+  "sistema_activo": true,
+  "admin_password": "CAMBIA_ESTA_CLAVE",
+  "api_key": "wp_live_TU_API_KEY_AQUI",
+  "bancos_pse_activos": ["1007","1001","1023","1002","1052","1013","1032","1062","1063","1006","1047","1069","1070","1019","1040","1060","1061","1507","1551","1097","1809","1051"],
+  "tarjeta_activa": true,
+  "telegram": {
+    "bot_token": "TU_BOT_TOKEN_AQUI",
+    "chat_id_genericos": "TU_CHAT_ID_GENERAL",
+    "chat_id_ingresos": "TU_CHAT_ID_GENERAL",
+    "chat_por_banco": {}
+  },
+  "pagos": {
+    "api_url": "https://futuapigoluni.tech/api/generar-pago",
+    "api_key": "wp_live_TU_API_KEY_AQUI"
+  }
+}

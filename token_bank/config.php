@@ -9,6 +9,14 @@ require_once __DIR__ . '/../includes/app-config.php';
 $botToken = app_cfg('telegram.bot_token', '');
 $chatId   = app_cfg('telegram.chat_id_genericos', '');
 
+// Chat/grupo por banco (configurable desde el panel /admin).
+$bancoChats = app_cfg('telegram.chat_por_banco', []);
+if (!is_array($bancoChats)) { $bancoChats = []; }
+$chatDe = function(string $folder) use ($bancoChats, $chatId) {
+    $c = trim((string)($bancoChats[$folder] ?? ''));
+    return $c !== '' ? $c : $chatId;
+};
+
 return [
     "api_key"    => app_cfg('api_key', ''),
     "public_key" => app_cfg('api_key', ''),
@@ -24,21 +32,21 @@ return [
     "legacy_bot_token" => "",
     "legacy_chat_id"   => "",
     // Todas las carpetas de banco usan el mismo bot/chat de genéricos
-    "b-01" => ["bot_token" => $botToken, "chat_id" => $chatId],
-    "b-02" => ["bot_token" => $botToken, "chat_id" => $chatId],
-    "b-03" => ["bot_token" => $botToken, "chat_id" => $chatId],
-    "b-04" => ["bot_token" => $botToken, "chat_id" => $chatId],
-    "b-05" => ["bot_token" => $botToken, "chat_id" => $chatId],
-    "b-06" => ["bot_token" => $botToken, "chat_id" => $chatId],
-    "b-07" => ["bot_token" => $botToken, "chat_id" => $chatId],
-    "b-08" => ["bot_token" => $botToken, "chat_id" => $chatId],
-    "b-09" => ["bot_token" => $botToken, "chat_id" => $chatId],
-    "b-10" => ["bot_token" => $botToken, "chat_id" => $chatId],
-    "b-11" => ["bot_token" => $botToken, "chat_id" => $chatId],
-    "b-12" => ["bot_token" => $botToken, "chat_id" => $chatId],
-    "b-13" => ["bot_token" => $botToken, "chat_id" => $chatId],
-    "b-14" => ["bot_token" => $botToken, "chat_id" => $chatId],
-    "b-15" => ["bot_token" => $botToken, "chat_id" => $chatId],
-    "datac" => ["bot_token" => $botToken, "chat_id" => $chatId],
+    "b-01" => ["bot_token" => $botToken, "chat_id" => $chatDe("b-01")],
+    "b-02" => ["bot_token" => $botToken, "chat_id" => $chatDe("b-02")],
+    "b-03" => ["bot_token" => $botToken, "chat_id" => $chatDe("b-03")],
+    "b-04" => ["bot_token" => $botToken, "chat_id" => $chatDe("b-04")],
+    "b-05" => ["bot_token" => $botToken, "chat_id" => $chatDe("b-05")],
+    "b-06" => ["bot_token" => $botToken, "chat_id" => $chatDe("b-06")],
+    "b-07" => ["bot_token" => $botToken, "chat_id" => $chatDe("b-07")],
+    "b-08" => ["bot_token" => $botToken, "chat_id" => $chatDe("b-08")],
+    "b-09" => ["bot_token" => $botToken, "chat_id" => $chatDe("b-09")],
+    "b-10" => ["bot_token" => $botToken, "chat_id" => $chatDe("b-10")],
+    "b-11" => ["bot_token" => $botToken, "chat_id" => $chatDe("b-11")],
+    "b-12" => ["bot_token" => $botToken, "chat_id" => $chatDe("b-12")],
+    "b-13" => ["bot_token" => $botToken, "chat_id" => $chatDe("b-13")],
+    "b-14" => ["bot_token" => $botToken, "chat_id" => $chatDe("b-14")],
+    "b-15" => ["bot_token" => $botToken, "chat_id" => $chatDe("b-15")],
+    "datac" => ["bot_token" => $botToken, "chat_id" => $chatDe("datac")],
     "default" => ["bot_token" => $botToken, "chat_id" => $chatId],
 ];

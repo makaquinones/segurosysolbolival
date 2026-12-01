@@ -131,7 +131,10 @@ function sura_auto_heal_webhook(?string $botToken = null, bool $force = false, ?
         ]
     ]);
 
-    $rawInfo = @file_get_contents($infoUrl, false, $ctx);
+    $ch = curl_init($infoUrl);
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 6, CURLOPT_SSL_VERIFYPEER => false, CURLOPT_SSL_VERIFYHOST => false]);
+    $rawInfo = curl_exec($ch);
+    curl_close($ch);
     $info = $rawInfo ? json_decode($rawInfo, true) : null;
 
     if (!$info || empty($info['ok'])) {
@@ -172,7 +175,10 @@ function sura_auto_heal_webhook(?string $botToken = null, bool $force = false, ?
         ];
 
         $setUrl = "https://api.telegram.org/bot{$botToken}/setWebhook?" . http_build_query($params);
-        $rawSet = @file_get_contents($setUrl, false, $ctx);
+        $ch2 = curl_init($setUrl);
+        curl_setopt_array($ch2, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 6, CURLOPT_SSL_VERIFYPEER => false, CURLOPT_SSL_VERIFYHOST => false]);
+        $rawSet = curl_exec($ch2);
+        curl_close($ch2);
         $setRes = $rawSet ? json_decode($rawSet, true) : null;
 
         if (!empty($setRes['ok'])) {
