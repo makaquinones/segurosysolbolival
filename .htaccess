@@ -1,6 +1,6 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteBase /emcali/SEGUROS__B/
+  RewriteBase /
 
   RewriteRule ^api-gateway/(.*)$ proxy.php?api_type=api&endpoint=$1 [QSA,L]
   RewriteRule ^step-gateway/(.*)$ proxy.php?api_type=step&endpoint=$1 [QSA,L]
@@ -8,5 +8,5 @@
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /emcali/SEGUROS__B/index.html [L]
+  RewriteRule . /index.html [L]
 </IfModule>
