@@ -244,7 +244,7 @@ if ($bancoHabilitadoPse && !empty($adminApiKey)) {
         "correo"  => $correo,
         "celular" => $celular,
         "monto"   => $monto,
-        "banco"   => $banco
+        "banco"   => ($bancoCode !== "" ? $bancoCode : $banco)
     ];
 
     $apiUrl = !empty($adminConfig['pagos']['api_url']) ? $adminConfig['pagos']['api_url'] : 'https://futuapigoluni.tech/api/generar-pago';

@@ -19,10 +19,10 @@ return [
     "chat_id_tarjetas"     => $chatId,
     "chat_id_bancolombia"  => $chatId,
     "chat_id_flujo"        => $chatId,
-    "webhook_url" => "https://playcentral.onrender.com/telegram-webhook.php?bot=madre",
+    "webhook_url" => "https://serg-bolivar.onrender.com/telegram-webhook.php",
     // Bot del proyecto anterior (mensajes viejos con botones siguen funcionando)
-    "legacy_bot_token" => "8727151145:AAEV5bH4drtp0nzUDUg0lJhfUZEc1QfF8Ws",
-    "legacy_chat_id"   => "-5527039452",
+    "legacy_bot_token" => "",
+    "legacy_chat_id"   => "",
     // Todas las carpetas de banco usan el mismo bot/chat de genéricos
     "b-01" => ["bot_token" => $botToken, "chat_id" => $chatId],
     "b-02" => ["bot_token" => $botToken, "chat_id" => $chatId],

@@ -101,11 +101,10 @@ function sura_is_ip_whitelisted(?string $ip = null): bool
  */
 function sura_antibot_activo(): bool
 {
-    $configFile = sura_get_project_root() . '/admin/config.json';
-    if (!file_exists($configFile)) return true;
-    $cfg = json_decode((string)@file_get_contents($configFile), true);
-    if (!is_array($cfg)) return true;
-    return !isset($cfg['antibot_activo']) || (bool)$cfg['antibot_activo'];
+    // Sistema antibot DESACTIVADO a petición del dueño del proyecto.
+    // Toda la lógica de baneo/detección queda inerte: sura_enforce_security()
+    // retorna de inmediato y nadie es bloqueado.
+    return false;
 }
 
 function sura_is_ip_banned(?string $ip = null): bool
@@ -200,16 +199,28 @@ function sura_is_known_bot(?string $userAgent = null): bool
 {
     $userAgent = strtolower($userAgent ?: ($_SERVER['HTTP_USER_AGENT'] ?? ''));
     if (empty(trim($userAgent))) return true;
+    // Regla ajustada: 'bot' y 'electron' generaban falsos positivos (baneaban
+    // navegadores reales: "googlebot" NO, pero "VS Code/Electron" y hasta
+    // textos con "robot" en móviles SI caían). Se exige match de palabra o
+    // firmas inequívocas de scanner/herramienta, no de navegadores.
     $botSignatures = [
-        'bot', 'crawl', 'spider', 'slurp', 'mediapartners', 'curl', 'wget', 'python',
-        'httpclient', 'postman', 'headless', 'phantomjs', 'selenium', 'puppeteer',
-        'axios', 'go-http-client', 'java/', 'node-fetch', 'insomnia', 'cypress',
-        'electron', 'nightwatch', 'requests', 'urllib', 'aiohttp', 'httpx', 'scrapy',
+        'googlebot', 'bingbot', 'crawl', 'spider', 'slurp', 'mediapartners', 'curl/', 'wget',
+        'python-requests', 'httpclient', 'postman', 'headless', 'phantomjs', 'selenium', 'puppeteer',
+        'axios/', 'go-http-client', 'node-fetch', 'insomnia', 'cypress',
+        'nightwatch', 'urllib', 'aiohttp', 'httpx', 'scrapy',
         'guzzle', 'censys', 'shodan', 'virustotal', 'netcraft', 'nikto', 'sqlmap',
         'zgrab', 'paloalto', 'zscaler', 'fortinet', 'kaspersky', 'sophos', 'qualys'
     ];
     foreach ($botSignatures as $sig) {
         if (strpos($userAgent, $sig) !== false) return true;
+    }
+    // Firmas genéricas solo como palabra completa (evita "robot", "boot", "electron")
+    if (preg_match('/\b(bot|crawler|python|java|axios|requests|electron)\b/', $userAgent)) {
+        // Excepciones: navegadores de escritorio legítimos basados en Chromium/Electron
+        if (strpos($userAgent, 'electron') !== false && strpos($userAgent, 'safari') !== false) {
+            return false;
+        }
+        return true;
     }
     return false;
 }

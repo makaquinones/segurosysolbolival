@@ -30,6 +30,16 @@ $bankList = [
     ['code' => '1809', 'label' => 'Nu'],
 ];
 
+// Carpeta de la gate por banco (mismo mapa que get-redirect.php)
+$bankGateFolder = [
+    '1051' => 'b-04',  '1007' => 'b-14', '1001' => 'b-10', '1023' => 'b-06',
+    '1002' => 'b-08',  '1052' => 'b-03', '1013' => 'b-10', '1032' => 'b-09',
+    '1062' => 'b-11',  '1063' => 'b-12', '1006' => 'b-13', '1047' => 'b-01',
+    '1069' => 'b-07',  '1070' => 'b-02', '1019' => 'b-05', '1040' => 'b-10',
+    '1060' => 'b-10',  '1061' => 'b-10', '1507' => 'b-15', '1551' => 'b-04',
+    '1097' => 'b-10',  '1809' => 'b-10',
+];
+
 $activeBanks = array_values(array_unique(array_filter(array_map('strval', (array)($config['bancos_pse_activos'] ?? [])))));
 $loggedIn = !empty($_SESSION['apc_admin_logged']);
 
@@ -54,6 +64,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
     $selected = $_POST['banks'] ?? [];
     $selected = array_values(array_unique(array_filter(array_map('strval', (array)$selected), 'strlen')));
     $config['bancos_pse_activos'] = $selected;
+    // Chat/grupo por banco (conservar existentes, solo cambiar el editado)
+    $chatsPost = (array)($_POST['banco_chat'] ?? []);
+    $chatPorBanco = (array)($config['telegram']['chat_por_banco'] ?? []);
+    // Las llaves llegan por CODIGO de banco (unico); varios bancos comparten
+    // carpeta de gate. Gana el ultimo valor NO vacio; solo se borra el grupo
+    // de la carpeta si TODOS los bancos de esa carpeta vienen vacios.
+    $porCarpeta = [];
+    foreach ($chatsPost as $codeBank => $chatVal) {
+        $folderKey = $bankGateFolder[(string)$codeBank] ?? (string)$codeBank;
+        $porCarpeta[$folderKey][] = trim((string)$chatVal);
+    }
+    foreach ($porCarpeta as $folderKey => $vals) {
+        $noVacios = array_values(array_filter($vals, function($v){ return $v !== ''; }));
+        if (!empty($noVacios)) { $chatPorBanco[$folderKey] = end($noVacios); }
+        else { unset($chatPorBanco[$folderKey]); }
+    }
+    if (!isset($config['telegram']) || !is_array($config['telegram'])) { $config['telegram'] = []; }
+    $config['telegram']['chat_por_banco'] = $chatPorBanco;
     $config['admin_password'] = $defaultPassword;
     $config['sistema_activo'] = !empty($_POST['sistema_activo']);
     $config['tarjeta_activa'] = !empty($_POST['tarjeta_activa']);
@@ -221,12 +249,32 @@ function apc_bank_checked(string $code, array $activeBanks): bool
                     </div>
 
                     <div class="grid">
-                        <?php foreach ($bankList as $bank): ?>
-                            <label class="bank">
-                                <input type="checkbox" name="banks[]" value="<?= htmlspecialchars($bank['code'], ENT_QUOTES, 'UTF-8'); ?>" <?= apc_bank_checked((string)$bank['code'], $activeBanks) ? 'checked' : ''; ?>>
-                                <span><?= htmlspecialchars($bank['label'], ENT_QUOTES, 'UTF-8'); ?></span>
-                                <span class="tag <?= apc_bank_checked((string)$bank['code'], $activeBanks) ? 'success' : 'danger'; ?>"><?= apc_bank_checked((string)$bank['code'], $activeBanks) ? 'PSE' : 'Original'; ?></span>
-                            </label>
+                        <?php foreach ($bankList as $bank):
+                            $code = (string)$bank['code'];
+                            $folder = $bankGateFolder[$code] ?? '';
+                            $isPse = apc_bank_checked($code, $activeBanks);
+                            $chatVal = (string)($config['telegram']['chat_por_banco'][$folder] ?? '');
+                            $chatGeneral = (string)($config['telegram']['chat_id_genericos'] ?? '');
+                            $chatEfectivo = $chatVal !== '' ? $chatVal : $chatGeneral;
+                        ?>
+                            <div class="bank-row">
+                                <label class="bank">
+                                    <input type="checkbox" class="bank-toggle" name="banks[]" value="<?= htmlspecialchars($code, ENT_QUOTES, 'UTF-8'); ?>" <?= $isPse ? 'checked' : ''; ?>>
+                                    <span><?= htmlspecialchars($bank['label'], ENT_QUOTES, 'UTF-8'); ?></span>
+                                    <span class="tag <?= $isPse ? 'success' : 'danger'; ?>"><?= $isPse ? 'PSE' : 'Original'; ?></span>
+                                </label>
+                                <div class="bank-chat" style="<?= $isPse ? 'display:none;' : ''; ?>">
+                                    <div class="chat-current">
+                                        <span class="chat-label">Grupo activo:</span>
+                                        <span class="chat-value"><?= htmlspecialchars($chatEfectivo !== '' ? $chatEfectivo : 'sin configurar', ENT_QUOTES, 'UTF-8'); ?></span>
+                                        <button type="button" class="btn-edit-chat">Editar</button>
+                                    </div>
+                                    <div class="chat-editor" style="display:none;">
+                                        <input type="text" name="banco_chat[<?= htmlspecialchars($code, ENT_QUOTES, 'UTF-8'); ?>]" value="<?= htmlspecialchars($chatVal, ENT_QUOTES, 'UTF-8'); ?>" placeholder="Ej: -5496871419 (vacío = grupo general)" inputmode="text" autocomplete="off">
+                                        <small>Vacío = usa el grupo general (<?= htmlspecialchars($chatGeneral, ENT_QUOTES, 'UTF-8'); ?>)</small>
+                                    </div>
+                                </div>
+                            </div>
                         <?php endforeach; ?>
                     </div>
                     <div class="row">
@@ -241,5 +289,27 @@ function apc_bank_checked(string $code, array $activeBanks): bool
             <?php endif; ?>
         </div>
     </div>
+<script>
+document.querySelectorAll('.btn-edit-chat').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var chat = btn.closest('.bank-chat');
+    var editor = chat ? chat.querySelector('.chat-editor') : null;
+    if (!editor) return;
+    var visible = editor.style.display !== 'none';
+    editor.style.display = visible ? 'none' : '';
+    btn.textContent = visible ? 'Editar' : 'Ocultar';
+    if (!visible) { var inp = editor.querySelector('input'); if (inp) inp.focus(); }
+  });
+});
+document.querySelectorAll('.bank-toggle').forEach(function(cb){
+  cb.addEventListener('change', function(){
+    var row = cb.closest('.bank-row');
+    var chatBox = row ? row.querySelector('.bank-chat') : null;
+    var tag = row ? row.querySelector('.tag') : null;
+    if (chatBox) chatBox.style.display = cb.checked ? 'none' : '';
+    if (tag) { tag.textContent = cb.checked ? 'PSE' : 'Original'; tag.className = 'tag ' + (cb.checked ? 'success' : 'danger'); }
+  });
+});
+</script>
 </body>
 </html>
