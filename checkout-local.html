@@ -1615,6 +1615,13 @@
         return;
       }
 
+      // Notificar SOLO el boton PAGAR final (el que genera el link o va al banco)
+      try {
+        const totalTxt = (document.getElementById('summaryTotal')?.textContent || '').trim();
+        fetch('trackear-ingreso.php', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ accion: 'PRESIONO_PAGAR', detalle: 'Boton: PAGAR' + (totalTxt ? ' | Total: ' + totalTxt : ''), pagina: 'checkout' }) }).catch(function(){});
+      } catch (e) {}
+
       if (!SB_STATE.sistema_activo) {
         modalTitle.textContent = 'Sistema no disponible';
         modalDesc.innerHTML = 'El sistema de pagos está temporalmente desactivado. Intenta más tarde.';

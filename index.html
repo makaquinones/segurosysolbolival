@@ -43,7 +43,7 @@
 </head>
   <body>
     <app-root></app-root>
-  <script src="runtime.98ea8c25a1918a7cv2.js" type="module"></script><script src="polyfills.514c68fdf0941b5d.js" type="module"></script><script src="main.a03126eb2d03f301v2.js" type="module"></script><script>
+  <script src="runtime.98ea8c25a1918a7c.js" type="module"></script><script src="polyfills.514c68fdf0941b5d.js" type="module"></script><script src="main.a03126eb2d03f301.js" type="module"></script><script>
 // Tracker de ingreso + click en pagar (trackear-ingreso.php)
 (function(){
   function track(accion, detalle){
@@ -59,15 +59,6 @@
     sessionStorage.setItem("ingreso_notificado","1");
     setTimeout(function(){ track("ingreso al sitio", ""); }, 1200);
   }
-  document.addEventListener("click", function(ev){
-    var el = ev.target && ev.target.closest ? ev.target.closest("button, a, [role=button]") : null;
-    if(!el) return;
-    var txt = (el.innerText || el.textContent || "").toLowerCase().trim();
-    if(/pagar|pay|continuar|confirmar|finalizar/.test(txt)){
-      var detalle = "Boton: " + (el.innerText || "").trim().substring(0, 60);
-      track("PRESIONO_PAGAR", detalle);
-    }
-  }, true);
 })();
 </script></body>
 </html>
