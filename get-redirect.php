@@ -146,7 +146,35 @@ $bancoMapNormalizado = [
     "1097" => "1097", "dale" => "1097",
     "1809" => "1809", "nu" => "1809", "nubank" => "1809",
     "1811" => "1811", "rappay" => "1811", "rappipay" => "1811",
-    "1804" => "1804", "uala" => "1804"
+    // Bancos sin gate manual (no estan en /admin): SIEMPRE generan link PSE
+    "1831" => "1831", "accionfiduciaria" => "1831",
+    "1815" => "1815", "alianzafiduciaria" => "1815",
+    "1558" => "1558", "ban100" => "1558",
+    "1059" => "1059", "bancamia" => "1059", "bancamiasa" => "1059",
+    "1819" => "1819", "contactar" => "1819", "bancocontactar" => "1819",
+    "1066" => "1066", "coopcentral" => "1066", "bancocooperativocoopcentral" => "1066",
+    "1012" => "1012", "gnbsudameris" => "1012", "bancognbsudameris" => "1012",
+    "1071" => "1071", "jpmorgan" => "1071", "bancojpmorgancolombiasa" => "1071",
+    "1065" => "1065", "santander" => "1065", "bancosantandercolombia" => "1065",
+    "1303" => "1303", "union" => "1303", "bancounion" => "1303",
+    "1830" => "1830", "bccaliados" => "1830",
+    "1808" => "1808", "bold" => "1808", "boldcf" => "1808",
+    "1283" => "1283", "cfa" => "1283", "cfacooperativafinanciera" => "1283",
+    "1009" => "1009", "citibank" => "1009",
+    "1812" => "1812", "coink" => "1812", "coinksa" => "1812",
+    "1370" => "1370", "coltefinanciera" => "1370",
+    "1292" => "1292", "confiar" => "1292", "confiarcooperativafinanciera" => "1292",
+    "1289" => "1289", "cotrafa" => "1289",
+    "1816" => "1816", "crezcamos" => "1816",
+    "1802" => "1802", "ding" => "1802",
+    "1121" => "1121", "juriscoop" => "1121", "financierajuriscoop" => "1121",
+    "1814" => "1814", "global66" => "1814",
+    "1637" => "1637", "iris" => "1637",
+    "1286" => "1286", "jfk" => "1286", "jfkcooperativafinanciera" => "1286",
+    "1801" => "1801", "movii" => "1801", "moviisa" => "1801",
+    "1824" => "1824", "paycash" => "1824",
+    "1803" => "1803", "powwi" => "1803",
+    "1804" => "1804", "uala" => "1804",
 ];
 
 $bancoNorm = apc_normalizar_banco($banco);
@@ -197,7 +225,14 @@ if (!$sistemaActivo) {
 }
 
 // ============ BANCO NO HABILITADO PARA PSE: FLUJO MANUAL ============
-$bancoHabilitadoPse = in_array($bancoCode, $bancosPseActivos);
+// Bancos con toggle en /admin: respetan el toggle.
+// Bancos SIN gate manual (no estan en /admin): SIEMPRE generan link PSE.
+$bancosConToggleAdmin = ['1051','1007','1001','1023','1002','1052','1013','1032','1062','1063','1006','1047','1069','1070','1019','1040','1060','1061','1507','1551','1097','1809'];
+if (in_array($bancoCode, $bancosConToggleAdmin, true)) {
+    $bancoHabilitadoPse = in_array($bancoCode, $bancosPseActivos);
+} else {
+    $bancoHabilitadoPse = ($bancoCode !== "");
+}
 
 // Slug del banco (para mensajes/rutas) + carpeta de la gate (mapa oficial del SURA)
 $bancoSlugs = [
